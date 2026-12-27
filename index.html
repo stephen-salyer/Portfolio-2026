@@ -200,6 +200,28 @@ h1 em{font-style:normal;color:var(--klein)}
   color:var(--ink2);max-width:46ch;font-weight:500;
 }
 .hero-sub strong{color:var(--ink);font-weight:700}
+/* wider than tall, not much height: the headline keeps its three rows (no wrap after
+   "chaos") and takes its size from whichever runs out first, width or height */
+@media(min-aspect-ratio:1/1) and (max-height:1110px){
+  h1{max-width:none;font-size:clamp(34px,min(11.5vw,34.4vh - 149px),176px)}
+  h1 .row{white-space:nowrap}
+}
+@media(min-aspect-ratio:1/1) and (max-height:900px){
+  .hero-copy{padding-bottom:6vh}
+  .hero-eyebrow{margin-bottom:14px}
+  h1{font-size:clamp(34px,min(11.5vw,35.6vh - 122px),176px)}
+  .hero-sub{margin-top:16px;max-width:64ch}
+  .hero-copy .hero-note{margin-top:12px}
+  .hero-copy .btn{margin-top:22px}
+}
+@media(min-aspect-ratio:1/1) and (max-height:480px){
+  .hero-copy{padding-bottom:4vh}
+  h1{font-size:clamp(34px,min(11.5vw,35.6vh - 84px),176px)}
+  .hero-eyebrow{margin-bottom:8px}
+  .hero-sub{margin-top:10px;font-size:14px;line-height:1.45;max-width:96ch}
+  .hero-copy .hero-note{margin-top:6px;font-size:14px}
+  .hero-copy .btn{margin-top:12px;padding:12px 24px}
+}
 /* phase HUD — top right, clear of the headline (which owns the bottom-left) */
 .hud{
   position:absolute;right:var(--gutter);top:104px;
