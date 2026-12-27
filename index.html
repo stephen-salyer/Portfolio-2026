@@ -217,6 +217,9 @@ h1 em{font-style:normal;color:var(--klein)}
 .scroll-cue::after{content:'';width:1px;height:56px;background:var(--klein);animation:cue 1.6s ease-in-out infinite}
 @keyframes cue{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
 @media(max-width:820px){.hud{display:none}.scroll-cue{display:none}.scene{height:260vh}}
+/* no WebGL: one still picture, so no scroll-through and no phases */
+.scene.still{height:100vh}
+.still .hud,.still .needs-3d{display:none}
 
 /* ── MARQUEE ── */
 .marquee{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);overflow:hidden;padding:18px 0;background:var(--bone);position:relative;z-index:2}
@@ -247,22 +250,23 @@ section{position:relative;z-index:2;background:var(--bone)}
   text-decoration:none;color:var(--ink);position:relative;
   transition:padding-left .35s cubic-bezier(.2,.7,.2,1);
 }
-.work-row:hover{padding-left:22px}
+/* rows with an href are links; rows without one still show their text and image on hover, but nothing says "click" */
+.work-row[href]:hover{padding-left:22px}
 .work-row::before{
   content:'';position:absolute;left:0;top:0;bottom:0;width:0;
   background:var(--klein);transition:width .35s cubic-bezier(.2,.7,.2,1);
 }
-.work-row:hover::before{width:6px}
+.work-row[href]:hover::before{width:6px}
 .w-no{font-family:var(--mono);font-size:12px;color:var(--ink3);letter-spacing:.1em}
 .w-t{
   font-size:clamp(26px,3.6vw,54px);font-variation-settings:'wdth' 118;
   font-weight:800;text-transform:uppercase;letter-spacing:-.015em;line-height:1;
   transition:color .25s;
 }
-.work-row:hover .w-t{color:var(--klein)}
+.work-row[href]:hover .w-t{color:var(--klein)}
 .w-meta{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);text-align:right;line-height:1.9}
 .w-d{grid-column:2/4;max-width:68ch;color:var(--ink2);font-size:15.5px;line-height:1.65;max-height:0;overflow:hidden;transition:max-height .5s ease,margin .5s ease}
-.work-row:hover .w-d,.work-row:focus-visible .w-d{max-height:140px;margin-top:12px}
+.work-row:hover .w-d,.work-row:focus-visible .w-d,.kbd .work-row:not([href]) .w-d{max-height:140px;margin-top:12px}
 /* cursor-chasing reveal image */
 .reveal-img{
   position:fixed;top:0;left:0;width:min(400px,32vw);aspect-ratio:16/10.5;z-index:900;
@@ -401,7 +405,7 @@ section{position:relative;z-index:2;background:var(--bone)}
   opacity:0;transform:translateX(-8px);
   transition:opacity .4s ease .1s,transform .4s ease .1s;
 }
-.work-row:hover .w-note,.work-row:focus-visible .w-note{opacity:1;transform:none}
+.work-row:hover .w-note,.work-row:focus-visible .w-note,.kbd .work-row:not([href]) .w-note{opacity:1;transform:none}
 @media(hover:none),(max-width:820px){.w-note{grid-column:2;opacity:1;transform:none}}
 
 /* manifesto — scroll-fill statement */
@@ -481,7 +485,7 @@ section{position:relative;z-index:2;background:var(--bone)}
         <span class="row"><span>chaos into</span></span>
         <span class="row"><span><em>systems.</em></span></span>
       </h1>
-      <p class="hero-sub">The shared language <strong>300+ engineering teams and 160+ brands</strong> speak every day. I set its direction, then build it myself — in Figma and in React. Scroll, and watch the noise organize.</p>
+      <p class="hero-sub">The shared language <strong>300+ engineering teams and 160+ brands</strong> speak every day. I set its direction, then build it myself — in Figma and in React.<span class="needs-3d"> Scroll, and watch the noise organize.</span></p>
       <p class="hero-note">Six years of my life live in these systems. <b>Worth every token.</b></p>
       <a class="btn magnetic" href="#work"><span>See the work</span><span class="arr">→</span></a>
     </div>
@@ -501,7 +505,8 @@ section{position:relative;z-index:2;background:var(--bone)}
     <span class="mono">01 — Index <b>·</b> 2018–2026</span>
   </div>
 
-  <a class="work-row" href="#" data-img="uxElle.webp">
+  <!-- Rows without an href have no case study yet. To link one, add href="its-page.html" to its <a>. -->
+  <a class="work-row" data-img="uxElle.webp">
     <span class="w-no">P.01</span>
     <span class="w-t">Design Agent Core</span>
     <span class="w-meta">Next-gen design system<br>v1 · Live with product teams</span>
@@ -510,7 +515,7 @@ section{position:relative;z-index:2;background:var(--bone)}
     <img class="w-thumb" src="uxElle.webp" alt="Design Agent Core (formerly uxElle), Bayer's next-generation design system — React and TypeScript components built on W3C DTCG design tokens and Figma MCP" loading="lazy" onerror="this.style.display='none'">
   </a>
 
-  <a class="work-row" href="#" data-img="Element.webp">
+  <a class="work-row" data-img="Element.webp">
     <span class="w-no">P.02</span>
     <span class="w-t">Element</span>
     <span class="w-meta">Enterprise design system<br>2019–present · 300+ teams</span>
@@ -536,7 +541,7 @@ section{position:relative;z-index:2;background:var(--bone)}
     <img class="w-thumb" src="Design-system-contrast-checker-figma-plugin.png" alt="Design System Contrast Checker — Figma plugin for WCAG 2.1 AA accessibility automation and contrast validation across multi-brand token collections" loading="lazy" onerror="this.style.display='none'">
   </a>
 
-  <a class="work-row" href="#" data-img="Login_-_Desktop-example-farmer-ecommerce.webp">
+  <a class="work-row" data-img="Login_-_Desktop-example-farmer-ecommerce.webp">
     <span class="w-no">P.05</span>
     <span class="w-t">Crop Science</span>
     <span class="w-meta">B2B e-commerce UX<br>$2M+ incremental revenue</span>
@@ -544,7 +549,7 @@ section{position:relative;z-index:2;background:var(--bone)}
     <img class="w-thumb" src="Login_-_Desktop-example-farmer-ecommerce.webp" alt="Bayer Crop Science B2B e-commerce platform — end-to-end enterprise UX design contributing to $2M+ incremental revenue" loading="lazy" onerror="this.style.display='none'">
   </a>
 
-  <a class="work-row" href="#" data-img="dart-financials-dashboard.webp">
+  <a class="work-row" data-img="dart-financials-dashboard.webp">
     <span class="w-no">P.06</span>
     <span class="w-t">DART</span>
     <span class="w-meta">Financial analysis tool<br>Designed &amp; developed</span>
@@ -552,7 +557,7 @@ section{position:relative;z-index:2;background:var(--bone)}
     <img class="w-thumb" src="dart-financials-dashboard.webp" alt="DART financial analysis tool — React and Chart.js data visualization dashboards built on an enterprise design system" loading="lazy" onerror="this.style.display='none'">
   </a>
 
-  <a class="work-row" href="#" data-img="doughnaughty-freelance-work.webp">
+  <a class="work-row" data-img="doughnaughty-freelance-work.webp">
     <span class="w-no">P.07</span>
     <span class="w-t">DoughNaughty</span>
     <span class="w-meta">Mobile UX/UI<br>Freelance commission</span>
@@ -695,13 +700,43 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMobile = matchMedia('(max-width: 820px)').matches || matchMedia('(hover: none)').matches;
 
 /* ═══ 1 · PARTICLE SCENE — chaos → tokens → system ═══ */
+// No WebGL (or three.js didn't load): draw one still, noise settling into a grid.
+function drawStill(canvas){
+  const sceneEl = document.getElementById('scene');
+  sceneEl.classList.add('still');
+  sceneEl.setAttribute('aria-label', 'Particle field: chaos organizing into a system');
+  const still = canvas.cloneNode(); // a fresh canvas always gives a 2D context
+  canvas.replaceWith(still);
+  const ctx = still.getContext('2d');
+  if(!ctx) return;
+  function draw(){
+    const w = still.clientWidth, h = still.clientHeight, cell = 16;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    still.width = w*dpr; still.height = h*dpr;
+    ctx.scale(dpr, dpr);
+    ctx.fillStyle = 'rgba(34,51,255,.9)';
+    let seed = 7; // seeded, so a resize redraws the same picture
+    const rnd = ()=>(seed = seed*16807%2147483647)/2147483647;
+    for(let y=cell/2; y<h; y+=cell) for(let x=cell/2; x<w; x+=cell){
+      const t = Math.min(1, Math.max(0, ((w>h ? x/w : y/h)-.1)/.65));
+      const loose = 1 - t*t*(3-2*t);
+      const a = rnd()*Math.PI*2, d = rnd()*loose*Math.min(w,h)*.3;
+      ctx.fillRect(x+Math.cos(a)*d, y+Math.sin(a)*d, 1.8, 1.8);
+    }
+  }
+  draw();
+  addEventListener('resize', draw);
+}
 (function(){
   const canvas = document.getElementById('gl');
-  if(!window.THREE || !canvas) return;
+  if(!canvas) return;
+  if(!window.THREE){ drawStill(canvas); return; }
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, .1, 100);
   camera.position.z = 9;
-  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:false});
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:false}); }
+  catch(e){ drawStill(canvas); return; } // it throws without WebGL, which used to stop the whole script
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.setSize(innerWidth, innerHeight);
 
@@ -849,11 +884,14 @@ const isMobile = matchMedia('(max-width: 820px)').matches || matchMedia('(hover:
     ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;
     requestAnimationFrame(loop);
   })();
-  document.querySelectorAll('a,button,.tok').forEach(el=>{
+  document.querySelectorAll('a[href],button,.tok').forEach(el=>{
     el.addEventListener('mouseenter',()=>document.body.classList.add('cur-hover'));
     el.addEventListener('mouseleave',()=>document.body.classList.remove('cur-hover'));
   });
 })();
+
+/* ═══ 2.5 · KEYBOARD — opens the text of rows that can't take focus ═══ */
+addEventListener('keydown', e=>{ if(e.key==='Tab') document.body.classList.add('kbd'); });
 
 /* ═══ 3 · SCROLL PROGRESS ═══ */
 (function(){
