@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stephen Salyer — Design Systems Lead</title>
+<meta name="description" content="Design systems lead — design foundations, multi-brand theming, component architecture, and front-end. Leads Bayer's enterprise design system for 300+ engineering teams, 160+ brands, and 100+ products. W3C DTCG tokens, React + TypeScript, Figma, Code Connect, and AI guardrails (Cursor rules, Figma MCP, A2UI).">
+<meta property="og:title" content="Stephen Salyer — Design Systems Lead">
+<meta property="og:description" content="Design systems lead: design foundations, multi-brand theming, component API design, and hands-on React/TypeScript. Led Bayer's next-generation system, Design Agent Core, from business case to v1. 300+ engineering teams. 160+ brands.">
+<meta name="theme-color" content="#EFEDE6">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Stephen Salyer",
+  "url": "https://www.stephensalyer.com",
+  "email": "mailto:Stephenpsalyer@gmail.com",
+  "image": "https://www.stephensalyer.com/Me-stephen-salyer.webp",
+  "jobTitle": "Design Systems Lead",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Bayer",
+    "description": "Enterprise design systems serving 300+ engineering teams, 160+ brands, and 100+ products"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "St. Louis",
+    "addressRegion": "MO",
+    "addressCountry": "US"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/stephen-salyer/",
+    "https://github.com/stephen-salyer",
+    "https://www.figma.com/@stephensalyer"
+  ],
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Southeast Missouri State University"
+  },
+  "knowsAbout": [
+    "Design foundations",
+    "Visual language",
+    "Multi-brand theming",
+    "Interaction design",
+    "Motion design",
+    "Component API design",
+    "Prototyping",
+    "Design tokens",
+    "W3C DTCG",
+    "Figma Variables",
+    "Style Dictionary",
+    "Token pipeline",
+    "Multi-brand design system",
+    "Enterprise design system",
+    "Component library",
+    "Design system governance",
+    "Contribution model",
+    "Design-to-code",
+    "Code Connect",
+    "React",
+    "TypeScript",
+    "Storybook",
+    "CI/CD",
+    "GitHub Actions",
+    "Node.js",
+    "Figma MCP",
+    "Claude Code",
+    "Cursor AI",
+    "AI-assisted development",
+    "Agentic development workflows",
+    "Semantic layer for AI",
+    "AI-native design system",
+    "Generative UI",
+    "A2UI",
+    "WCAG 2.1 AA",
+    "Accessibility automation",
+    "Contrast validation",
+    "a11y",
+    "Cross-functional governance",
+    "Design ops",
+    "Figma plugin development",
+    "UX design",
+    "User research",
+    "Mentoring",
+    "Data visualization"
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@1,6..72,400..600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   STEPHEN SALYER — SYSTEM / 2026
+   Palette: Bone · Ink · Electric Klein
+   Type: Archivo (expanded) · JetBrains Mono
+   ═══════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+
+:root{
+  --bone:#EFEDE6;
+  --ink:#0D0D11;
+  --klein:#2233FF;
+  --klein-soft:rgba(34,51,255,.09);
+  --line:rgba(13,13,17,.14);
+  --line-strong:rgba(13,13,17,.4);
+  --ink2:rgba(13,13,17,.90);   /* 6.85:1 on bone */
+  --ink3:rgba(13,13,17,.80);   /* 5.19:1 on bone, 4.89:1 on klein-soft */
+  --disp:'Archivo',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --voice:'Newsreader',serif;
+  --gutter:clamp(20px,4vw,64px);
+}
+::selection{background:var(--klein);color:var(--bone)}
+
+body{
+  font-family:var(--disp);
+  font-size:17px;line-height:1.6;
+  background:var(--bone);color:var(--ink);
+  overflow-x:hidden;
+}
+/* faint 8pt grid — the substrate everything snaps to */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;
+  opacity:.35;
+  mask-image:linear-gradient(to bottom,black,transparent 40%,transparent 60%,black);
+  -webkit-mask-image:linear-gradient(to bottom,black,transparent 40%,transparent 60%,black);
+}
+
+.skip-link{position:absolute;top:-100px;left:16px;z-index:2000;font-family:var(--mono);font-size:12px;background:var(--klein);color:var(--bone);padding:12px 18px;text-decoration:none}
+.skip-link:focus{top:16px}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--klein);outline-offset:4px}
+
+/* ── TYPE UTILITIES ── */
+.mono{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.mono b{color:var(--klein);font-weight:700}
+.xl{
+  font-family:var(--disp);
+  font-variation-settings:'wdth' 122;
+  font-weight:800;text-transform:uppercase;
+  letter-spacing:-.015em;line-height:.92;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cur-dot,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:3000;border-radius:50%;transform:translate(-50%,-50%)}
+.cur-dot{width:8px;height:8px;background:var(--klein)}
+.cur-ring{width:36px;height:36px;border:1.5px solid var(--klein);transition:width .25s,height .25s,opacity .25s,border-color .25s,background-color .25s}
+body.cur-invert .cur-dot{background:var(--bone)}
+body.cur-invert .cur-ring{border-color:var(--bone)}
+body.cur-hover .cur-ring{width:64px;height:64px;opacity:.55}
+body.cur-hidden .cur-dot,body.cur-hidden .cur-ring{opacity:0}
+@media(hover:none),(max-width:820px){.cur-dot,.cur-ring{display:none}}
+@media(hover:hover) and (min-width:821px){body{cursor:none} a,button{cursor:none}}
+
+/* ── SCROLL PROGRESS ── */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--klein);z-index:1500}
+
+/* ── HEADER ── */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px var(--gutter);
+  mix-blend-mode:difference;color:#EFEDE6;
+}
+.hd-name{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:inherit;text-decoration:none}
+.hd-nav{display:flex;gap:30px;list-style:none}
+.hd-nav a{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:inherit;text-decoration:none;opacity:.92;transition:opacity .2s}
+.hd-nav a:hover{opacity:1}
+@media(max-width:820px){.hd-nav{display:none}}
+
+/* ═══ HERO / PARTICLE SCENE ═══ */
+.scene{height:340vh;position:relative;z-index:1}
+.scene-sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.hero-copy{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:0 var(--gutter) 9vh;
+  pointer-events:none;
+}
+.hero-eyebrow{margin-bottom:22px;display:flex;gap:16px;align-items:center}
+.hero-eyebrow .rule{height:1px;width:64px;background:var(--line-strong)}
+h1{
+  font-size:clamp(52px,11.5vw,176px);
+  font-variation-settings:'wdth' 124;
+  font-weight:800;text-transform:uppercase;line-height:.88;letter-spacing:-.02em;
+  max-width:12ch;
+}
+h1 .row{display:block;overflow:hidden}
+h1 .row span{display:inline-block;transform:translateY(110%);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+h1 .row:nth-child(2) span{animation-delay:.1s}
+h1 .row:nth-child(3) span{animation-delay:.2s}
+h1 em{font-style:normal;color:var(--klein)}
+@keyframes rise{to{transform:translateY(0)}}
+.hero-sub{
+  margin-top:26px;font-size:clamp(15px,1.4vw,19px);line-height:1.55;
+  color:var(--ink2);max-width:46ch;font-weight:500;
+}
+.hero-sub strong{color:var(--ink);font-weight:700}
+/* phase HUD — top right, clear of the headline (which owns the bottom-left) */
+.hud{
+  position:absolute;right:var(--gutter);top:104px;
+  display:flex;flex-direction:column;gap:14px;align-items:flex-end;z-index:5;
+}
+.hud-step{display:flex;flex-direction:row-reverse;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);transition:color .3s}
+.hud-step::before{content:'';width:24px;height:1px;background:var(--line-strong);transition:width .3s,background .3s}
+.hud-step.on{color:var(--klein)}
+.hud-step.on::before{width:44px;background:var(--klein)}
+.scroll-cue{
+  position:absolute;right:var(--gutter);bottom:9vh;
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);
+  writing-mode:vertical-rl;display:flex;align-items:center;gap:12px;
+}
+.scroll-cue::after{content:'';width:1px;height:56px;background:var(--klein);animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.3);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+@media(max-width:820px){.hud{display:none}.scroll-cue{display:none}.scene{height:260vh}}
+/* no WebGL: one still picture, so no scroll-through and no phases */
+.scene.still{height:100vh}
+.still .hud,.still .needs-3d{display:none}
+
+/* ── MARQUEE ── */
+.marquee{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);overflow:hidden;padding:18px 0;background:var(--bone);position:relative;z-index:2}
+.marquee-track{display:flex;gap:56px;width:max-content;animation:mq 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.mq-item{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:56px}
+.mq-item i{font-style:normal;color:var(--klein)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ═══ SECTION SCAFFOLD ═══ */
+section{position:relative;z-index:2;background:var(--bone)}
+.sec{padding:clamp(80px,12vh,140px) var(--gutter)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:18px;margin-bottom:0}
+.sec-title{
+  font-size:clamp(38px,6.5vw,96px);
+  font-variation-settings:'wdth' 122;font-weight:800;text-transform:uppercase;
+  letter-spacing:-.02em;line-height:.95;
+}
+.sec-title em{font-style:normal;color:var(--klein)}
+.reveal-line{display:block;overflow:hidden}
+.reveal-line>span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.inview .reveal-line>span{transform:translateY(0)}
+
+/* ═══ WORK INDEX ═══ */
+.work-row{
+  display:grid;grid-template-columns:72px 1fr auto;gap:28px;align-items:baseline;
+  padding:34px 0;border-bottom:1px solid var(--line);
+  text-decoration:none;color:var(--ink);position:relative;
+  transition:padding-left .35s cubic-bezier(.2,.7,.2,1);
+}
+/* rows with an href are links; rows without one still show their text and image on hover, but nothing says "click" */
+.work-row[href]:hover{padding-left:22px}
+.work-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:0;
+  background:var(--klein);transition:width .35s cubic-bezier(.2,.7,.2,1);
+}
+.work-row[href]:hover::before{width:6px}
+.w-no{font-family:var(--mono);font-size:12px;color:var(--ink3);letter-spacing:.1em}
+.w-t{
+  font-size:clamp(26px,3.6vw,54px);font-variation-settings:'wdth' 118;
+  font-weight:800;text-transform:uppercase;letter-spacing:-.015em;line-height:1;
+  transition:color .25s;
+}
+.work-row[href]:hover .w-t{color:var(--klein)}
+.w-meta{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);text-align:right;line-height:1.9}
+.w-d{grid-column:2/4;max-width:68ch;color:var(--ink2);font-size:15.5px;line-height:1.65;max-height:0;overflow:hidden;transition:max-height .5s ease,margin .5s ease}
+.work-row:hover .w-d,.work-row:focus-visible .w-d,.kbd .work-row:not([href]) .w-d{max-height:140px;margin-top:12px}
+/* cursor-chasing reveal image */
+.reveal-img{
+  position:fixed;top:0;left:0;width:min(400px,32vw);aspect-ratio:16/10.5;z-index:900;
+  pointer-events:none;opacity:0;transform:translate(-50%,-56%) scale(.9) rotate(-2deg);
+  transition:opacity .3s,transform .3s;
+  overflow:hidden;background:var(--klein);
+  box-shadow:0 30px 60px -20px rgba(13,13,17,.45);
+}
+.reveal-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.reveal-img.on{opacity:1;transform:translate(-50%,-56%) scale(1) rotate(0deg)}
+@media(hover:none),(max-width:820px){
+  .reveal-img{display:none}
+  .work-row{grid-template-columns:44px 1fr}
+  .w-meta{grid-column:2;text-align:left;margin-top:6px}
+  .w-d{grid-column:2;max-height:none!important;margin-top:10px;font-size:16px}
+  .w-thumb{grid-column:1/3;display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;margin-top:14px;border:1px solid var(--line)}
+}
+.w-thumb{display:none}
+@media(hover:none),(max-width:820px){.w-thumb{display:block}}
+
+/* ═══ TOKEN TRACER ═══ */
+#tokens .sec-head{margin-bottom:52px}
+.trace-caption{
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;color:var(--ink2);
+  border:1px solid var(--ink);padding:16px 20px;min-height:54px;
+  display:flex;align-items:center;gap:8px;margin-bottom:44px;background:var(--bone);
+}
+.trace-caption b{color:var(--klein);font-weight:700}
+.trace-caption i{font-style:normal;color:var(--ink3);padding:0 8px}
+.trace-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(24px,4vw,72px)}
+.trace-col-l{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.trace-col-l b{color:var(--klein)}
+.tok{
+  display:flex;align-items:center;gap:12px;width:100%;
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;color:var(--ink2);
+  background:none;border:none;border-bottom:1px solid var(--line);
+  padding:13px 6px;text-align:left;
+  transition:opacity .25s,background .25s,color .25s,padding-left .25s;
+}
+.tok .dot{width:14px;height:14px;flex-shrink:0;border:1px solid rgba(0,0,0,.2)}
+.tok .ref{margin-left:auto;color:var(--ink3);font-size:10.5px}
+.tok:hover{background:var(--klein-soft)}
+.tok.dim{opacity:.32}
+.tok.lit{color:var(--ink);background:var(--klein-soft);padding-left:14px}
+.tok.lit .ref{color:var(--klein)}
+.trace-hint{margin-top:36px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+@media(max-width:820px){.trace-grid{grid-template-columns:1fr;gap:36px}}
+
+/* ═══ PRACTICE ═══ */
+.practice{display:grid;grid-template-columns:5fr 7fr;gap:clamp(36px,5vw,88px);margin-top:60px;align-items:start}
+.portrait{position:relative;overflow:hidden}
+.portrait img{display:block;width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:top;filter:grayscale(1) contrast(1.05);transition:filter .5s}
+.portrait:hover img{filter:grayscale(0)}
+.portrait::after{content:'ST. LOUIS / REMOTE';position:absolute;bottom:14px;left:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--bone);mix-blend-mode:difference}
+.practice-q{
+  font-size:clamp(24px,2.8vw,40px);font-variation-settings:'wdth' 112;font-weight:700;
+  text-transform:uppercase;line-height:1.08;letter-spacing:-.015em;margin-bottom:28px;
+}
+.practice-q em{font-style:normal;color:var(--klein)}
+.practice p{color:var(--ink2);font-size:16.5px;line-height:1.7;margin-bottom:16px;max-width:62ch}
+.practice p strong{color:var(--ink);font-weight:700}
+.cap-list{margin-top:40px;border-top:1px solid var(--ink)}
+.cap-row{display:grid;grid-template-columns:40px 220px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:background .2s,padding-left .2s}
+.cap-row:hover{background:var(--klein-soft);padding-left:10px}
+.cap-n{font-family:var(--mono);font-size:11px;color:var(--klein)}
+.cap-t{font-variation-settings:'wdth' 112;font-weight:700;text-transform:uppercase;font-size:14.5px;letter-spacing:.02em}
+.cap-d{font-family:var(--mono);font-size:11.5px;color:var(--ink3);line-height:1.7;letter-spacing:.03em}
+@media(max-width:820px){.practice{grid-template-columns:1fr}.cap-row{grid-template-columns:32px 1fr}.cap-d{grid-column:2}}
+
+/* ═══ TIMELINE ═══ */
+.tl{margin-top:60px;border-top:1px solid var(--ink)}
+.tl-row{display:grid;grid-template-columns:210px 1fr;gap:clamp(24px,4vw,64px);padding:40px 0;border-bottom:1px solid var(--line)}
+.tl-when{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);line-height:2}
+.tl-when b{display:block;font-family:var(--disp);font-variation-settings:'wdth' 118;font-weight:800;font-size:20px;color:var(--ink);letter-spacing:0;text-transform:uppercase;margin-bottom:4px}
+.tl-role{font-variation-settings:'wdth' 114;font-weight:700;text-transform:uppercase;font-size:clamp(17px,1.8vw,23px);letter-spacing:.01em;margin-bottom:10px}
+.tl-d{color:var(--ink2);font-size:15.5px;line-height:1.7;max-width:70ch;margin-bottom:12px}
+.tl-tags{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink3);line-height:2.1}
+@media(max-width:820px){.tl-row{grid-template-columns:1fr;gap:12px}}
+
+/* ═══ CONTACT — full-bleed Klein ═══ */
+#contact{background:var(--klein);color:var(--bone)}
+#contact::selection{background:var(--bone);color:var(--klein)}
+#contact .mono{color:rgba(239,237,230,.88)} /* 4.94:1 on klein */
+#contact .mono b{color:var(--bone)}
+.contact-inner{padding:clamp(90px,14vh,160px) var(--gutter) 60px}
+.contact-h{
+  font-size:clamp(48px,10vw,150px);
+  font-variation-settings:'wdth' 124;font-weight:800;text-transform:uppercase;
+  line-height:.9;letter-spacing:-.02em;margin:24px 0 40px;
+}
+.email-link{
+  display:inline-block;color:var(--bone);text-decoration:none;
+  font-family:var(--mono);font-size:clamp(15px,2.4vw,26px);font-weight:500;letter-spacing:.02em;
+  border-bottom:2px solid var(--bone);padding-bottom:6px;
+  transition:transform .3s cubic-bezier(.2,.7,.2,1);
+  will-change:transform;
+}
+.email-link:hover{transform:translateY(-3px)}
+.contact-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:70px;padding-top:32px;border-top:1px solid rgba(239,237,230,.3)}
+.c-links{list-style:none;display:flex;gap:32px;flex-wrap:wrap}
+.c-links a{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone);text-decoration:none;opacity:.92;transition:opacity .2s;position:relative} /* .92 ≈ 5.2:1 on klein */
+.c-links a::after{content:'';position:absolute;left:0;bottom:-5px;height:1px;width:0;background:var(--bone);transition:width .3s}
+.c-links a:hover{opacity:1}
+.c-links a:hover::after{width:100%}
+.contact-quote{font-size:clamp(15px,1.5vw,19px);line-height:1.6;color:rgba(239,237,230,.9);max-width:44ch;justify-self:end;text-align:right} /* 5.08:1 */
+.contact-quote strong{color:var(--bone)}
+.colophon{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:80px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(239,237,230,.85)} /* 4.69:1 */
+@media(max-width:820px){.contact-cols{grid-template-columns:1fr}.contact-quote{justify-self:start;text-align:left}}
+
+/* ── MAGNETIC BUTTON ── */
+.btn{
+  display:inline-flex;align-items:center;gap:14px;
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  background:var(--ink);color:var(--bone);text-decoration:none;
+  padding:20px 34px;margin-top:34px;
+  transition:background .25s;will-change:transform;pointer-events:auto;
+}
+.btn:hover{background:var(--klein)}
+.btn .arr{transition:transform .3s}
+.btn:hover .arr{transform:translateX(6px)}
+
+/* ═══ VOICE — the human layer ═══ */
+.voice{
+  font-family:var(--voice);font-style:italic;font-weight:500;
+  font-variation-settings:'opsz' 18;
+  text-transform:none;letter-spacing:0;
+}
+.hero-note{
+  margin-top:18px;font-family:var(--voice);font-style:italic;
+  font-size:clamp(15px,1.3vw,18px);color:var(--ink2);
+}
+.hero-note b{color:var(--klein);font-weight:600;font-style:italic}
+.w-note{
+  grid-column:2/4;font-family:var(--voice);font-style:italic;font-size:16px;
+  color:var(--klein);margin-top:8px;
+  opacity:0;transform:translateX(-8px);
+  transition:opacity .4s ease .1s,transform .4s ease .1s;
+}
+.work-row:hover .w-note,.work-row:focus-visible .w-note,.kbd .work-row:not([href]) .w-note{opacity:1;transform:none}
+@media(hover:none),(max-width:820px){.w-note{grid-column:2;opacity:1;transform:none}}
+
+/* manifesto — scroll-fill statement */
+#manifesto{padding:clamp(110px,18vh,200px) var(--gutter)}
+.mani-l{margin-bottom:36px}
+.mani{
+  font-family:var(--voice);font-style:italic;font-weight:500;
+  font-size:clamp(30px,4.6vw,64px);line-height:1.28;letter-spacing:-.01em;
+  max-width:24ch;
+}
+.mani .w{opacity:.16;transition:opacity .5s ease;will-change:opacity}
+.mani .w.lit{opacity:1}
+.mani .k{color:var(--klein)}
+.mani-sig{
+  margin-top:40px;display:flex;align-items:center;gap:18px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);
+}
+.mani-sig::before{content:'';width:56px;height:1px;background:var(--klein)}
+.contact-feel{
+  font-family:var(--voice);font-style:italic;font-size:clamp(17px,1.8vw,23px);
+  color:rgba(239,237,230,.9);margin:-14px 0 36px;max-width:44ch;
+}
+
+/* ── REVEALS ── */
+.fade{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.fade.inview{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  h1 .row span{transform:none;animation:none}
+  .reveal-line>span{transform:none}
+  .fade{opacity:1;transform:none}
+  .mani .w{opacity:1}
+  .w-note{opacity:1;transform:none}
+  .marquee-track{animation:none}
+  .scene{height:100vh!important}
+}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+<div class="progress" id="progress"></div>
+<div class="cur-ring" id="cur-ring" aria-hidden="true"></div>
+<div class="cur-dot" id="cur-dot" aria-hidden="true"></div>
+
+<header>
+  <a class="hd-name" href="#" data-scramble>Stephen Salyer</a>
+  <ul class="hd-nav">
+    <li><a href="#work" data-scramble>Work</a></li>
+    <li><a href="#tokens" data-scramble>Tokens</a></li>
+    <li><a href="#practice" data-scramble>Practice</a></li>
+    <li><a href="#timeline" data-scramble>Timeline</a></li>
+    <li><a href="#contact" data-scramble>Contact</a></li>
+  </ul>
+</header>
+
+<main id="main">
+
+<!-- ═══ HERO: THE SYSTEM EMERGES ═══ -->
+<div class="scene" id="scene" aria-label="Interactive particle field: chaos organizing into a system as you scroll">
+  <div class="scene-sticky">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="hud" aria-hidden="true">
+      <div class="hud-step on" data-phase="0">01 / Chaos</div>
+      <div class="hud-step" data-phase="1">02 / Tokens</div>
+      <div class="hud-step" data-phase="2">03 / System</div>
+    </div>
+    <div class="hero-copy">
+      <div class="hero-eyebrow">
+        <span class="mono">Design Systems Lead <b>&amp;</b> Front-End — Bayer</span>
+        <span class="rule"></span>
+      </div>
+      <h1 aria-label="I turn chaos into systems">
+        <span class="row"><span>I turn</span></span>
+        <span class="row"><span>chaos into</span></span>
+        <span class="row"><span><em>systems.</em></span></span>
+      </h1>
+      <p class="hero-sub">The shared language <strong>300+ engineering teams and 160+ brands</strong> speak every day. I set its direction, then build it myself — in Figma and in React.<span class="needs-3d"> Scroll, and watch the noise organize.</span></p>
+      <p class="hero-note">Six years of my life live in these systems. <b>Worth every token.</b></p>
+      <a class="btn magnetic" href="#work"><span>See the work</span><span class="arr">→</span></a>
+    </div>
+    <div class="scroll-cue">Scroll</div>
+  </div>
+</div>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="mq"></div>
+</div>
+
+<!-- ═══ WORK ═══ -->
+<section id="work" class="sec">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="reveal-line"><span>Selected <em>work</em></span></span></h2>
+    <span class="mono">01 — Index <b>·</b> 2018–2026</span>
+  </div>
+
+  <!-- Rows without an href have no case study yet. To link one, add href="its-page.html" to its <a>. -->
+  <a class="work-row" data-img="uxElle.webp">
+    <span class="w-no">P.01</span>
+    <span class="w-t">Design Agent Core</span>
+    <span class="w-meta">Next-gen design system<br>v1 · Live with product teams</span>
+    <span class="w-d">Bayer's AI-ready rebuild, replacing a Material 2–based system. W3C DTCG tokens, React and TypeScript, Figma MCP, and a theme pipeline from Figma Variables → REST API → DTCG JSON → CSS. Formerly uxElle. Funded by a business case I took to senior leadership; I led it from concept to v1.</span>
+    <span class="w-note">The one I fought for.</span>
+    <img class="w-thumb" src="uxElle.webp" alt="Design Agent Core (formerly uxElle), Bayer's next-generation design system — React and TypeScript components built on W3C DTCG design tokens and Figma MCP" loading="lazy" onerror="this.style.display='none'">
+  </a>
+
+  <a class="work-row" data-img="Element.webp">
+    <span class="w-no">P.02</span>
+    <span class="w-t">Element</span>
+    <span class="w-meta">Enterprise design system<br>2019–present · 300+ teams</span>
+    <span class="w-d">The system running the company while its successor takes over. One multi-brand theming strategy serving 160+ brands, with a roadmap driven by interviews, surveys, and library analytics from the teams who use it.</span>
+    <span class="w-note">The one that never sleeps.</span>
+    <img class="w-thumb" src="Element.webp" alt="Element enterprise design system — multi-brand theming serving 300+ engineering teams and 160+ brands with Storybook and Code Connect" loading="lazy" onerror="this.style.display='none'">
+  </a>
+
+  <a class="work-row" href="https://www.figma.com/community/plugin/1554529453850300350/variable-alias-flow" target="_blank" rel="noopener" data-img="variable-alias-flow-plugin.webp">
+    <span class="w-no">P.03</span>
+    <span class="w-t">Alias Flow ↗</span>
+    <span class="w-meta">Figma plugin<br>2025 · Figma Community</span>
+    <span class="w-d">Click any Figma variable and follow its alias chain across collections and modes — the token graph, made visible. Built to fill a real gap in Figma's native tooling.</span>
+    <span class="w-note">Built on nights I couldn't let it go.</span>
+    <img class="w-thumb" src="variable-alias-flow-plugin.webp" alt="Variable Alias Flow — Figma plugin visualizing design token alias chains across Figma Variables collections and modes" loading="lazy" onerror="this.style.display='none'">
+  </a>
+
+  <a class="work-row" href="https://www.figma.com/community/plugin/1554527680728544182/design-system-contrast-checker" target="_blank" rel="noopener" data-img="Design-system-contrast-checker-figma-plugin.png">
+    <span class="w-no">P.04</span>
+    <span class="w-t">Contrast Checker ↗</span>
+    <span class="w-meta">Figma plugin<br>2025 · Figma Community</span>
+    <span class="w-d">WCAG 2.1 AA validation for every one of 160+ brand palettes — every foreground/background combination tested, failures surfaced by component.</span>
+    <img class="w-thumb" src="Design-system-contrast-checker-figma-plugin.png" alt="Design System Contrast Checker — Figma plugin for WCAG 2.1 AA accessibility automation and contrast validation across multi-brand token collections" loading="lazy" onerror="this.style.display='none'">
+  </a>
+
+  <a class="work-row" data-img="Login_-_Desktop-example-farmer-ecommerce.webp">
+    <span class="w-no">P.05</span>
+    <span class="w-t">Crop Science</span>
+    <span class="w-meta">B2B e-commerce UX<br>$2M+ incremental revenue</span>
+    <span class="w-d">End-to-end UX for Bayer's agricultural e-commerce platform, from discovery through post-launch optimization, shaping the roadmap with product and engineering. Pre- and post-auth flows, complex catalog navigation, purchasing built for farmers, not funnels.</span>
+    <img class="w-thumb" src="Login_-_Desktop-example-farmer-ecommerce.webp" alt="Bayer Crop Science B2B e-commerce platform — end-to-end enterprise UX design contributing to $2M+ incremental revenue" loading="lazy" onerror="this.style.display='none'">
+  </a>
+
+  <a class="work-row" data-img="dart-financials-dashboard.webp">
+    <span class="w-no">P.06</span>
+    <span class="w-t">DART</span>
+    <span class="w-meta">Financial analysis tool<br>Designed &amp; developed</span>
+    <span class="w-d">Financial storytelling in React and Chart.js — waterfall charts, year-over-year comparisons, and program dashboards, all built on the design system.</span>
+    <img class="w-thumb" src="dart-financials-dashboard.webp" alt="DART financial analysis tool — React and Chart.js data visualization dashboards built on an enterprise design system" loading="lazy" onerror="this.style.display='none'">
+  </a>
+
+  <a class="work-row" data-img="doughnaughty-freelance-work.webp">
+    <span class="w-no">P.07</span>
+    <span class="w-t">DoughNaughty</span>
+    <span class="w-meta">Mobile UX/UI<br>Freelance commission</span>
+    <span class="w-d">A donut delivery app — location-aware ordering, cart, checkout. Proof that rigor and delight belong together.</span>
+    <span class="w-note">Pure joy. Zero governance meetings.</span>
+    <img class="w-thumb" src="doughnaughty-freelance-work.webp" alt="DoughNaughty mobile app — end-to-end UX and UI design for a location-aware food delivery product" loading="lazy" onerror="this.style.display='none'">
+  </a>
+</section>
+
+<div class="reveal-img" id="reveal"><img src="" alt=""></div>
+
+<!-- ═══ MANIFESTO ═══ -->
+<section id="manifesto">
+  <div class="mani-l mono">Why I do this</div>
+  <p class="mani" id="mani">Good systems are acts of care that nobody will ever thank you for. I don't write design tokens because I love naming things "surface-secondary-hover." I write them so some engineer at 2am doesn't have to guess what blue I meant. That's it. That's the romance.</p>
+  <div class="mani-sig">written at 2am, obviously</div>
+</section>
+
+<!-- ═══ TOKENS ═══ -->
+<section id="tokens" class="sec">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="reveal-line"><span>Live token <em>graph</em></span></span></h2>
+    <span class="mono">02 — W3C DTCG <b>·</b> Interactive</span>
+  </div>
+  <div class="trace-caption" id="trace-caption" aria-live="polite">Select any token to trace its alias chain — primitive → semantic → component.</div>
+  <div class="trace-grid">
+    <div><div class="trace-col-l"><b>L1</b> / Primitives — raw values</div><div id="col-p"></div></div>
+    <div><div class="trace-col-l"><b>L2</b> / Semantics — decisions</div><div id="col-s"></div></div>
+    <div><div class="trace-col-l"><b>L3</b> / Components — applied</div><div id="col-c"></div></div>
+  </div>
+  <p class="trace-hint">The same architecture runs 160+ brands in production. This is one palette of it.</p>
+</section>
+
+<!-- ═══ PRACTICE ═══ -->
+<section id="practice" class="sec">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="reveal-line"><span>Both <em>roles</em>. One owner.</span></span></h2>
+    <span class="mono">03 — Practice</span>
+  </div>
+  <div class="practice">
+    <div class="portrait fade">
+      <img src="Me-stephen-salyer.webp" alt="Stephen Salyer — Design Systems Lead (design foundations, component architecture, React, Figma), St. Louis" onerror="this.parentElement.style.background='var(--klein)';this.remove()">
+    </div>
+    <div class="fade">
+      <p class="practice-q">Design <em>and</em> engineering. Not hand-off — <em>ownership.</em></p>
+      <p>For six years I've led Bayer's enterprise design system: <strong>300+ engineering teams, 160+ brands, 100+ products.</strong> I set the design direction — foundations, multi-brand theming, component behavior, accessibility standards — then carry it into production myself. In 2026 I wrote about 70% of the system's pull requests and 90% of its component work.</p>
+      <p>I made the business case that funded Design Agent Core, Bayer's AI-ready replacement for a Material 2–based system, and took it from concept to v1. I lead through direction and review across designers and engineers, and I build the AI guardrails that keep generated UI on-system. Deep execution plus the argument for change — honestly, that's the best part of the job.</p>
+      <div class="cap-list">
+        <div class="cap-row"><span class="cap-n">i</span><span class="cap-t">Design Foundations</span><span class="cap-d">Color · type · spacing · elevation · interaction and motion principles for every component state</span></div>
+        <div class="cap-row"><span class="cap-n">ii</span><span class="cap-t">Multi-Brand Theming</span><span class="cap-d">160+ brands from one system · Figma Variables → REST API → W3C DTCG JSON → CSS</span></div>
+        <div class="cap-row"><span class="cap-n">iii</span><span class="cap-t">Component API Design</span><span class="cap-d">Composition over configuration · consistent naming and variants · wrapper patterns for overlays · Code Connect</span></div>
+        <div class="cap-row"><span class="cap-n">iv</span><span class="cap-t">Front-End Engineering</span><span class="cap-d">React · TypeScript · Storybook · Style Dictionary · GitHub Actions</span></div>
+        <div class="cap-row"><span class="cap-n">v</span><span class="cap-t">Accessibility</span><span class="cap-d">WCAG 2.1 AA by default · original Code Connect pattern for ARIA roles and labels · Contrast Checker plugin</span></div>
+        <div class="cap-row"><span class="cap-n">vi</span><span class="cap-t">AI &amp; Generative UI</span><span class="cap-d">Cursor rules · context files · Figma MCP · generative-UI chat on the A2UI spec</span></div>
+        <div class="cap-row"><span class="cap-n">vii</span><span class="cap-t">Research &amp; Leadership</span><span class="cap-d">Interviews, surveys and analytics · business cases · governance and contribution models · mentoring</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TIMELINE ═══ -->
+<section id="timeline" class="sec">
+  <div class="sec-head">
+    <h2 class="sec-title"><span class="reveal-line"><span>Nine years <em>building</em></span></span></h2>
+    <span class="mono">04 — Timeline <b>·</b> 2017–present</span>
+  </div>
+  <div class="tl">
+    <div class="tl-row fade">
+      <div class="tl-when"><b>Bayer</b>2019 — Present · Remote</div>
+      <div>
+        <div class="tl-role">Senior UX Designer · Enterprise Design Systems Lead</div>
+        <p class="tl-d">Lead for Element and its successor, Design Agent Core, across 300+ engineering teams and 160+ brands. Built the business case that funded Design Agent Core and took it to v1. Own the design language and component API philosophy, and lead the build hands-on. Created an original Code Connect pattern that hands engineers ARIA roles and labels from Figma. Authored the Cursor rules, context files, and Figma MCP setup every product team uses, and designed a production generative-UI chat on the A2UI spec. Led Crop Science B2B commerce UX, contributing to $2M+ in incremental revenue.</p>
+        <div class="tl-tags">React · TypeScript · W3C DTCG · Figma Variables · Figma REST API · Style Dictionary · Code Connect · Storybook · GitHub Actions · Cursor · Figma MCP · A2UI · WCAG 2.1 AA</div>
+      </div>
+    </div>
+    <div class="tl-row fade">
+      <div class="tl-when"><b>Estée Lauder</b>2025 · 6 months · Freelance</div>
+      <div>
+        <div class="tl-role">Design Systems Consultant</div>
+        <p class="tl-d">Rebuilt core Figma component APIs to be engineering-aware and introduced a composable wrapper pattern for menus and tooltips, giving designers predictable control of interaction behavior.</p>
+        <div class="tl-tags">Figma · Component API · Wrapper patterns</div>
+      </div>
+    </div>
+    <div class="tl-row fade">
+      <div class="tl-when"><b>Scorch Agency</b>2018 — 2019 · Full-time</div>
+      <div>
+        <div class="tl-role">Front-End Designer</div>
+        <p class="tl-d">Designed and built responsive interfaces for TIAA Bank, Microsoft, and LinkedIn across 15+ concurrent projects. Redesigned the PingPilot chat interface, lifting engagement 35%.</p>
+        <div class="tl-tags">Front-end · Component libraries · Enterprise</div>
+      </div>
+    </div>
+    <div class="tl-row fade">
+      <div class="tl-when"><b>Practice Match</b>2017 — 2018 · Full-time</div>
+      <div>
+        <div class="tl-role">UX/UI Designer</div>
+        <p class="tl-d">Owned UX and UI for web and mobile on a physician job-matching platform. Prototyping and usability testing raised mobile retention 25%.</p>
+        <div class="tl-tags">UX · UI · Prototyping · Usability testing</div>
+      </div>
+    </div>
+    <div class="tl-row fade">
+      <div class="tl-when"><b>Education</b>&amp; Community</div>
+      <div>
+        <div class="tl-role">B.S., Multimedia Design</div>
+        <p class="tl-d">Southeast Missouri State University, 2016. React.js Certification, Codecademy, 2018. Guest mentor for a New York college design program, teaching design systems and AI tooling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="contact-inner">
+    <span class="mono">05 — Correspondence <b>·</b> Remote from St. Louis · Staff / Principal</span>
+    <h2 class="contact-h"><span class="reveal-line"><span>Let's build</span></span><span class="reveal-line"><span>the system.</span></span></h2>
+    <p class="contact-feel">Bring me the chaos — the 40 shades of blue, the six button components, the teams that stopped talking. That's my favorite starting point.</p>
+    <a class="email-link magnetic" href="mailto:Stephenpsalyer@gmail.com" data-scramble>Stephenpsalyer@gmail.com</a>
+    <div class="contact-cols">
+      <ul class="c-links">
+        <li><a href="https://www.stephensalyer.com" target="_blank" rel="noopener noreferrer" data-scramble>Website</a></li>
+        <li><a href="https://www.linkedin.com/in/stephen-salyer/" target="_blank" rel="noopener noreferrer" data-scramble>LinkedIn</a></li>
+        <li><a href="https://github.com/stephen-salyer" target="_blank" rel="noopener noreferrer" data-scramble>GitHub</a></li>
+        <li><a href="https://www.figma.com/@stephensalyer" target="_blank" rel="noopener noreferrer" data-scramble>Figma</a></li>
+      </ul>
+      <p class="contact-quote">"A design system is not a component library. It is <strong>the language the organization speaks</strong> — and the semantic layer AI codes from."</p>
+    </div>
+    <div class="colophon">
+      <span>© 2026 Stephen Salyer · St. Louis, Missouri</span>
+      <span>Set in Archivo &amp; JetBrains Mono · Designed &amp; built by me with AI + Three.js</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMobile = matchMedia('(max-width: 820px)').matches || matchMedia('(hover: none)').matches;
+
+/* ═══ 1 · PARTICLE SCENE — chaos → tokens → system ═══ */
+// No WebGL (or three.js didn't load): draw one still, noise settling into a grid.
+function drawStill(canvas){
+  const sceneEl = document.getElementById('scene');
+  
+  sceneEl.setAttribute('aria-label', 'Particle field: chaos organizing into a system');
+  const still = canvas.cloneNode(); // a fresh canvas always gives a 2D context
+  canvas.replaceWith(still);
+  const ctx = still.getContext('2d');
+  if(!ctx) return;
+  function draw(){
+    const w = still.clientWidth, h = still.clientHeight, cell = 16;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    still.width = w*dpr; still.height = h*dpr;
+    ctx.scale(dpr, dpr);
+    ctx.fillStyle = 'rgba(34,51,255,.9)';
+    let seed = 7; // seeded, so a resize redraws the same picture
+    const rnd = ()=>(seed = seed*16807%2147483647)/2147483647;
+    for(let y=cell/2; y<h; y+=cell) for(let x=cell/2; x<w; x+=cell){
+      const t = Math.min(1, Math.max(0, ((w>h ? x/w : y/h)-.1)/.65));
+      const loose = 1 - t*t*(3-2*t);
+      const a = rnd()*Math.PI*2, d = rnd()*loose*Math.min(w,h)*.3;
+      ctx.fillRect(x+Math.cos(a)*d, y+Math.sin(a)*d, 1.8, 1.8);
+    }
+  }
+  draw();
+  addEventListener('resize', draw);
+}
+(function(){
+  const canvas = document.getElementById('gl');
+  if(!canvas) return;
+  if(!window.THREE){ drawStill(canvas); return; }
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, .1, 100);
+  camera.position.z = 9;
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:false}); }
+  catch(e){ drawStill(canvas); return; } // it throws without WebGL, which used to stop the whole script
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+
+  const N = isMobile ? 3200 : 7200;
+  // --- three target states ---
+  const chaos = new Float32Array(N*3);
+  const grid  = new Float32Array(N*3);
+  const cube  = new Float32Array(N*3);
+  // chaos: loose spherical noise
+  for(let i=0;i<N;i++){
+    const r = 4.2 + Math.random()*3.4;
+    const t = Math.random()*Math.PI*2, ph = Math.acos(2*Math.random()-1);
+    chaos[i*3]   = r*Math.sin(ph)*Math.cos(t);
+    chaos[i*3+1] = r*Math.sin(ph)*Math.sin(t)*.7;
+    chaos[i*3+2] = r*Math.cos(ph)*.6 - 1;
+  }
+  // grid: flat plane lattice (the 8pt grid)
+  const side = Math.ceil(Math.sqrt(N));
+  for(let i=0;i<N;i++){
+    const x = i%side, y = Math.floor(i/side);
+    grid[i*3]   = (x/(side-1)-.5)*11.5;
+    grid[i*3+1] = (y/(side-1)-.5)*6.6;
+    grid[i*3+2] = 0;
+  }
+  // cube: 3D lattice (the system)
+  const cs = Math.ceil(Math.cbrt(N));
+  for(let i=0;i<N;i++){
+    const x=i%cs, y=Math.floor(i/cs)%cs, z=Math.floor(i/(cs*cs));
+    cube[i*3]   = (x/(cs-1)-.5)*5.4;
+    cube[i*3+1] = (y/(cs-1)-.5)*5.4;
+    cube[i*3+2] = (z/(cs-1)-.5)*5.4;
+  }
+  const pos = new Float32Array(chaos); // live buffer
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const mat = new THREE.PointsMaterial({
+    color: 0x2233FF, size: isMobile? .045 : .034,
+    transparent:true, opacity:.9, sizeAttenuation:true, depthWrite:false
+  });
+  const points = new THREE.Points(geo, mat);
+  scene.add(points);
+
+  // scroll progress across the tall scene
+  const sceneEl = document.getElementById('scene');
+  let progress = 0;
+  function readScroll(){
+    const r = sceneEl.getBoundingClientRect();
+    const total = sceneEl.offsetHeight - innerHeight;
+    progress = total>0 ? Math.min(1, Math.max(0, -r.top/total)) : 0;
+  }
+  readScroll();
+  addEventListener('scroll', readScroll, {passive:true});
+
+  // mouse repulsion
+  let mx=0, my=0, tx=0, ty=0, active=false;
+  addEventListener('pointermove', e=>{
+    tx = (e.clientX/innerWidth)*2-1;
+    ty = -(e.clientY/innerHeight)*2+1;
+    active = true;
+  }, {passive:true});
+
+  // HUD phases
+  const steps = document.querySelectorAll('.hud-step');
+  let lastPhase = -1;
+  function setPhase(p){
+    if(p===lastPhase) return;
+    lastPhase = p;
+    steps.forEach(s=>s.classList.toggle('on', +s.dataset.phase===p));
+  }
+
+  const clock = new THREE.Clock();
+  const ease = t=>t*t*(3-2*t);
+  function frame(){
+    const t = clock.getElapsedTime();
+    // morph weights
+    const p1 = ease(Math.min(1, Math.max(0, progress*2)));       // chaos→grid
+    const p2 = ease(Math.min(1, Math.max(0, progress*2-1)));     // grid→cube
+    setPhase(progress<.32 ? 0 : progress<.72 ? 1 : 2);
+    mx += (tx-mx)*.06; my += (ty-my)*.06;
+    const vh = 2*Math.tan(camera.fov*Math.PI/360)*camera.position.z;
+    const vw = vh*camera.aspect;
+    const mwx = mx*vw/2, mwy = my*vh/2;
+    const R2 = 2.1*2.1;
+    for(let i=0;i<N;i++){
+      const j=i*3;
+      let x = chaos[j]  +(grid[j]  -chaos[j])  *p1 +(cube[j]  -grid[j])  *p2;
+      let y = chaos[j+1]+(grid[j+1]-chaos[j+1])*p1 +(cube[j+1]-grid[j+1])*p2;
+      let z = chaos[j+2]+(grid[j+2]-chaos[j+2])*p1 +(cube[j+2]-grid[j+2])*p2;
+      // ambient drift in chaos phase
+      const drift = (1-p1)*.35;
+      x += Math.sin(t*.5 + i*.13)*drift;
+      y += Math.cos(t*.4 + i*.07)*drift;
+      // cursor repulsion (screen-plane approx)
+      if(active && !isMobile){
+        const dx = x-mwx, dy = y-mwy;
+        const d2 = dx*dx+dy*dy;
+        if(d2 < R2){
+          const f = (1 - d2/R2)*.9;
+          x += dx*f; y += dy*f;
+        }
+      }
+      pos[j]=x; pos[j+1]=y; pos[j+2]=z;
+    }
+    geo.attributes.position.needsUpdate = true;
+    // rotation: none while flat grid, slow spin as the cube forms
+    points.rotation.y = p2 * t * .12 + p2*.5;
+    points.rotation.x = p2 * .35;
+    renderer.render(scene, camera);
+    if(!reduced) requestAnimationFrame(frame);
+  }
+  if(reduced){
+    // static grid state, single render
+    for(let i=0;i<N*3;i++) pos[i]=grid[i];
+    geo.attributes.position.needsUpdate = true;
+    renderer.render(scene, camera);
+  } else {
+    frame();
+  }
+  addEventListener('resize', ()=>{
+    camera.aspect = innerWidth/innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+    readScroll();
+    if(reduced) renderer.render(scene, camera);
+  });
+})();
+
+/* ═══ 2 · CUSTOM CURSOR ═══ */
+(function(){
+  if(isMobile) return;
+  const dot = document.getElementById('cur-dot');
+  const ring = document.getElementById('cur-ring');
+  let x=innerWidth/2, y=innerHeight/2, rx=x, ry=y;
+  document.body.classList.add('cur-hidden');
+  addEventListener('pointermove', e=>{
+    x=e.clientX; y=e.clientY;
+    dot.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;
+    document.body.classList.remove('cur-hidden');
+    const t = e.target;
+    document.body.classList.toggle('cur-invert', !!(t && t.closest && t.closest('#contact')));
+  },{passive:true});
+  document.addEventListener('mouseleave', ()=>document.body.classList.add('cur-hidden'));
+  (function loop(){
+    rx += (x-rx)*.16; ry += (y-ry)*.16;
+    ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('a[href],button,.tok').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('cur-hover'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('cur-hover'));
+  });
+})();
+
+/* ═══ 2.5 · KEYBOARD — opens the text of rows that can't take focus ═══ */
+addEventListener('keydown', e=>{ if(e.key==='Tab') document.body.classList.add('kbd'); });
+
+/* ═══ 3 · SCROLL PROGRESS ═══ */
+(function(){
+  const bar = document.getElementById('progress');
+  function u(){
+    const h = document.documentElement;
+    const p = h.scrollTop/(h.scrollHeight-h.clientHeight);
+    bar.style.width = (p*100)+'%';
+  }
+  addEventListener('scroll', u, {passive:true}); u();
+})();
+
+/* ═══ 4 · MARQUEE ═══ */
+(function(){
+  const items = ['300+ engineering teams','160+ brands','100+ products','~70% of 2026 PRs','W3C DTCG','2 systems led','$2M+ incremental revenue','WCAG 2.1 AA','AI guardrails'];
+  const half = items.map(s=>{
+    const parts = s.split(' ');
+    return `<span class="mq-item"><i>${parts[0]}</i>${parts.slice(1).join(' ')||''}<span aria-hidden="true">◆</span></span>`;
+  }).join('');
+  document.getElementById('mq').innerHTML = half + half;
+})();
+
+/* ═══ 5 · WORK ROW IMAGE REVEAL ═══ */
+(function(){
+  if(isMobile) return;
+  const box = document.getElementById('reveal');
+  const img = box.querySelector('img');
+  let x=0,y=0,cx=0,cy=0,on=false;
+  addEventListener('pointermove', e=>{x=e.clientX;y=e.clientY},{passive:true});
+  (function loop(){
+    cx += (x-cx)*.12; cy += (y-cy)*.12;
+    box.style.left=cx+'px'; box.style.top=cy+'px';
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('.work-row').forEach(row=>{
+    row.addEventListener('mouseenter', ()=>{
+      const src = row.dataset.img;
+      if(!src) return;
+      img.src = src;
+      img.onerror = ()=>{img.style.opacity=0};
+      img.onload = ()=>{img.style.opacity=1};
+      box.classList.add('on'); on=true;
+    });
+    row.addEventListener('mouseleave', ()=>{box.classList.remove('on'); on=false});
+  });
+})();
+
+/* ═══ 6 · SCRAMBLE TEXT ═══ */
+(function(){
+  if(reduced) return;
+  const CHARS = '█▓▒░<>/\\{}[]#*+=—';
+  document.querySelectorAll('[data-scramble]').forEach(el=>{
+    const orig = el.textContent;
+    let raf=null;
+    el.addEventListener('mouseenter', ()=>{
+      let frame=0;
+      cancelAnimationFrame(raf);
+      (function tick(){
+        const reveal = Math.floor(frame/1.6);
+        el.textContent = orig.split('').map((c,i)=>
+          i<reveal ? c : (c===' '?' ':CHARS[Math.random()*CHARS.length|0])
+        ).join('');
+        frame++;
+        if(reveal < orig.length) raf=requestAnimationFrame(tick);
+        else el.textContent = orig;
+      })();
+    });
+    el.addEventListener('mouseleave', ()=>{cancelAnimationFrame(raf); el.textContent=orig});
+  });
+})();
+
+/* ═══ 7 · MAGNETIC ELEMENTS ═══ */
+(function(){
+  if(isMobile || reduced) return;
+  document.querySelectorAll('.magnetic').forEach(el=>{
+    el.addEventListener('pointermove', e=>{
+      const r = el.getBoundingClientRect();
+      const dx = e.clientX-(r.left+r.width/2), dy = e.clientY-(r.top+r.height/2);
+      el.style.transform = `translate(${dx*.18}px,${dy*.28}px)`;
+    });
+    el.addEventListener('pointerleave', ()=>{
+      el.style.transition='transform .5s cubic-bezier(.2,.7,.2,1)';
+      el.style.transform='';
+      setTimeout(()=>el.style.transition='',500);
+    });
+  });
+})();
+
+/* ═══ 7.5 · MANIFESTO WORD FILL ═══ */
+(function(){
+  const el = document.getElementById('mani');
+  if(!el) return;
+  // wrap words, preserving the .k accent span
+  function wrap(node){
+    [...node.childNodes].forEach(n=>{
+      if(n.nodeType===3){
+        const frag=document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part=>{
+          if(/^\s+$/.test(part)||part===''){frag.appendChild(document.createTextNode(part));return}
+          const s=document.createElement('span');s.className='w';s.textContent=part;
+          frag.appendChild(s);
+        });
+        node.replaceChild(frag,n);
+      } else if(n.nodeType===1){ n.classList.add('w'); }
+    });
+  }
+  wrap(el);
+  const words=[...el.querySelectorAll('.w')];
+  if(reduced){words.forEach(w=>w.classList.add('lit'));return}
+  function update(){
+    const r=el.getBoundingClientRect();
+    // fill as the block travels from 85% to 35% of the viewport
+    const p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(innerHeight*.5)));
+    const n=Math.floor(p*words.length);
+    words.forEach((w,i)=>w.classList.toggle('lit',i<n||p>=1));
+  }
+  addEventListener('scroll',update,{passive:true});
+  update();
+})();
+
+/* ═══ 8 · REVEALS ═══ */
+(function(){
+  const els = document.querySelectorAll('.fade,.sec-head,.contact-h');
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('inview'));return}
+  const io = new IntersectionObserver(es=>{
+    es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('inview');io.unobserve(en.target)}});
+  },{threshold:.15});
+  els.forEach(e=>io.observe(e));
+})();
+
+/* ═══ 9 · TOKEN GRAPH TRACER ═══ */
+(function(){
+  const primitives=[
+    {id:'klein.700', hex:'#2233FF'},
+    {id:'klein.500', hex:'#4D5BFF'},
+    {id:'ochre.500', hex:'#C79A3B'},
+    {id:'green.600', hex:'#3F6B4F'},
+    {id:'red.600',   hex:'#B4432F'},
+    {id:'ink.900',   hex:'#0D0D11'},
+    {id:'bone.100',  hex:'#EFEDE6'}
+  ];
+  const semantics=[
+    {id:'action.primary',    ref:'klein.700'},
+    {id:'action.hover',      ref:'klein.500'},
+    {id:'decor.accent',      ref:'ochre.500'},
+    {id:'feedback.positive', ref:'green.600'},
+    {id:'feedback.critical', ref:'red.600'},
+    {id:'text.primary',      ref:'ink.900'},
+    {id:'surface.primary',   ref:'bone.100'}
+  ];
+  const components=[
+    {id:'button.bg',       ref:'action.primary'},
+    {id:'button.bg-hover', ref:'action.hover'},
+    {id:'link.text',       ref:'action.primary'},
+    {id:'badge.bg',        ref:'decor.accent'},
+    {id:'toast.success',   ref:'feedback.positive'},
+    {id:'alert.border',    ref:'feedback.critical'},
+    {id:'body.text',       ref:'text.primary'},
+    {id:'card.bg',         ref:'surface.primary'}
+  ];
+  const pMap={},sMap={};
+  primitives.forEach(p=>pMap[p.id]=p);
+  semantics.forEach(s=>sMap[s.id]=s);
+  const caption=document.getElementById('trace-caption');
+  const all=[]; let selected=null;
+  const hexFor=t=>t.hex||(sMap[t.ref]?hexFor(sMap[t.ref]):pMap[t.ref].hex);
+  function chainOf(t,layer){
+    const rel=new Set([t.id]);
+    if(layer==='c'){rel.add(t.ref);rel.add(sMap[t.ref].ref)}
+    if(layer==='s'){rel.add(t.ref);components.forEach(c=>{if(c.ref===t.id)rel.add(c.id)})}
+    if(layer==='p'){semantics.forEach(s=>{if(s.ref===t.id){rel.add(s.id);components.forEach(c=>{if(c.ref===s.id)rel.add(c.id)})}})}
+    return rel;
+  }
+  function chainText(t,layer){
+    if(layer==='c'){const s=sMap[t.ref],p=pMap[s.ref];return `<b>${t.id}</b><i>→</i>${s.id}<i>→</i>${p.id}<i>·</i>${p.hex}`}
+    if(layer==='s'){const p=pMap[t.ref];const used=components.filter(c=>c.ref===t.id).map(c=>c.id);return `<b>${t.id}</b><i>←</i>${p.id} (${p.hex})${used.length?`<i>·</i>applied to ${used.join(', ')}`:''}`}
+    const mixes=semantics.filter(s=>s.ref===t.id).map(s=>s.id);
+    return `<b>${t.id}</b><i>·</i>${t.hex}${mixes.length?`<i>→</i>aliased by ${mixes.join(', ')}`:''}`;
+  }
+  function clear(){
+    selected=null;
+    all.forEach(o=>o.el.classList.remove('lit','dim'));
+    caption.innerHTML='Select any token to trace its alias chain — primitive → semantic → component.';
+  }
+  function select(o){
+    if(selected===o){clear();return}
+    selected=o;
+    const rel=chainOf(o.token,o.layer);
+    all.forEach(x=>{
+      x.el.classList.toggle('lit',rel.has(x.token.id));
+      x.el.classList.toggle('dim',!rel.has(x.token.id));
+    });
+    caption.innerHTML=chainText(o.token,o.layer);
+  }
+  function mk(token,layer,mount){
+    const el=document.createElement('button');
+    el.className='tok'; el.type='button';
+    el.setAttribute('aria-label','Trace token '+token.id);
+    const hx=hexFor(token);
+    el.innerHTML=`<span class="dot" style="background:${hx}"></span><span>${token.id}</span><span class="ref">${layer==='p'?hx:'→ '+token.ref}</span>`;
+    const o={el,token,layer};
+    el.addEventListener('click',()=>select(o));
+    mount.appendChild(el); all.push(o);
+  }
+  primitives.forEach(t=>mk(t,'p',document.getElementById('col-p')));
+  semantics.forEach(t=>mk(t,'s',document.getElementById('col-s')));
+  components.forEach(t=>mk(t,'c',document.getElementById('col-c')));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')clear()});
+})();
+
+})();
+</script>
+</body>
+</html>
