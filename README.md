@@ -21,7 +21,7 @@
    - `Design-system-contrast-checker-figma-plugin.png`
    - `Login_-_Desktop-example-farmer-ecommerce.webp`
    - `dart-financials-dashboard.webp`
-   - `doughnaughty-freelance-work.webp`
+   - `tonebench-windows-eq.webp`
    - `Me-stephen-salyer.webp`
 8. Click **Commit changes**
 
